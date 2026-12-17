@@ -1,42 +1,32 @@
 pipeline {
     agent any
 
-    options {
-        skipDefaultCheckout(false)
-    }
-
     stages {
-        stage('Validate Compose') {
-            steps {
-                sh 'docker compose config'
-            }
-        }
-
-        stage('Install API Dependencies') {
-            steps {
-                dir('api') {
-                    sh 'npm install'
+        stage('Test') {
+            agent {
+                docker {
+                    image 'node:20-alpine'
+                    args '-e HOME=/tmp'
+                    reuseNode true
                 }
             }
-        }
 
-        stage('Build Images') {
             steps {
-                sh 'docker compose build'
+                sh 'npm install'
+                sh 'node --version'
             }
         }
 
-        stage('Deploy') {
+        stage('Build Image') {
             steps {
-                sh 'docker compose up -d'
+                sh 'docker build -t my-app:${BUILD_NUMBER} .'
             }
         }
     }
 
     post {
         always {
-            sh 'docker compose down --remove-orphans --volumes || true'
-            echo 'CI finished'
+            sh 'echo "CI finished"'
         }
     }
 }
