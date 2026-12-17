@@ -11,9 +11,12 @@ pipeline {
                 }
             }
 
+          
             steps {
-                sh 'npm install'
-                sh 'node --version'
+              dir('api') {
+                  sh 'npm install'
+                  sh 'node --version'
+                }
             }
         }
 
