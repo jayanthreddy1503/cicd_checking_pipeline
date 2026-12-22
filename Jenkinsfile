@@ -44,6 +44,15 @@ pipeline {
                 '''
             }
         }
+        stage('Deploy to ECS') {
+            steps {
+                sh '''
+                    aws ecs update-service --cluster my-cluster --service my-service --force-new-deployment --region ap-south-2
+                    
+                '''
+            }
+        }
+        stage
     }
 
     post {
