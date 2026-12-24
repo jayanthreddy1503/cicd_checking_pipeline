@@ -38,9 +38,9 @@ pipeline {
 
         stage('Push to ECR') {
             when {
-                anyOf {
-                    branch 'main'
-                    branch 'develop'
+                expression {
+                    def branchName = env.BRANCH_NAME ?: env.GIT_BRANCH?.replaceFirst('^(refs/remotes/)?origin/', '')
+                    branchName == 'main' || branchName == 'develop'
                 }
             }
             steps {
@@ -58,7 +58,10 @@ pipeline {
 
         stage('Deploy to Dev ECS') {
             when {
-                branch 'develop'
+                expression {
+                    def branchName = env.BRANCH_NAME ?: env.GIT_BRANCH?.replaceFirst('^(refs/remotes/)?origin/', '')
+                    branchName == 'develop'
+                }
             }
             steps {
                 sh '''
@@ -70,7 +73,10 @@ pipeline {
 
         stage('Deploy to Prod ECS') {
             when {
-                branch 'main'
+                expression {
+                    def branchName = env.BRANCH_NAME ?: env.GIT_BRANCH?.replaceFirst('^(refs/remotes/)?origin/', '')
+                    branchName == 'main'
+                }
             }
             steps {
                 input message: 'Deploy to Production ECS?'
@@ -84,10 +90,10 @@ pipeline {
 
     post {
         failure {
-            echo "CI failed for branch: ${env.BRANCH_NAME}"
+            echo "CI failed for branch: ${env.BRANCH_NAME ?: env.GIT_BRANCH?.replaceFirst('^(refs/remotes/)?origin/', '')}"
         }
         always {
-            echo "CI finished for branch: ${env.BRANCH_NAME}"
+            echo "CI finished for branch: ${env.BRANCH_NAME ?: env.GIT_BRANCH?.replaceFirst('^(refs/remotes/)?origin/', '')}"
         }
     }
 }
