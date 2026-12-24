@@ -83,6 +83,9 @@ pipeline {
     }
 
     post {
+        failure {
+            echo "CI failed for branch: ${env.BRANCH_NAME}"
+        }
         always {
             echo "CI finished for branch: ${env.BRANCH_NAME}"
         }
