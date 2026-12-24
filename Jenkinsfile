@@ -79,7 +79,7 @@ pipeline {
                 }
             }
             steps {
-                input message: 'Deploy to Production ECS?'
+                
                 sh '''
                     aws ecs update-service --cluster ${PROD_CLUSTER} --service ${FRONTEND_SERVICE} --force-new-deployment --region ${AWS_REGION}
                     aws ecs update-service --cluster ${PROD_CLUSTER} --service ${BACKEND_SERVICE} --force-new-deployment --region ${AWS_REGION}
