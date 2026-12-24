@@ -96,6 +96,21 @@
             margin: 20px 0;
             font-weight: bold;
         }
+
+        .image-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 12px;
+            margin: 24px 0;
+        }
+
+        .image-gallery img {
+            display: block;
+            width: 100%;
+            aspect-ratio: 3 / 2;
+            object-fit: cover;
+            border-radius: 8px;
+        }
     </style>
 </head>
 <body>
@@ -107,6 +122,12 @@
         
         <div class="success">
             ✅ Container is running successfully!
+        </div>
+
+        <div class="image-gallery" aria-label="Sample photos">
+            <img src="https://picsum.photos/seed/docker-site-1/600/400" alt="Sample landscape photo 1" loading="lazy">
+            <img src="https://picsum.photos/seed/docker-site-2/600/400" alt="Sample landscape photo 2" loading="lazy">
+            <img src="https://picsum.photos/seed/docker-site-3/600/400" alt="Sample landscape photo 3" loading="lazy">
         </div>
         
         <div class="info-box">
